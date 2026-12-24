@@ -1,0 +1,557 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Ozorko Brand Palette */
+  --brand-primary: #159a80;
+  --brand-primary-hover: #0d7865;
+  --brand-primary-fg: #ffffff;
+  --brand-secondary: #0f766e;
+  --brand-soft: #e8f6f2;
+  --brand-border: #bfe5db;
+  --brand-text: #0d7865;
+
+  /* Neutral Surfaces */
+  --bg-canvas: #f7faf9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eff5f3;
+  --bg-elevated: #ffffff;
+
+  /* Typography */
+  --text-primary: #172b29;
+  --text-secondary: #48615e;
+  --text-muted: #6f8884;
+
+  /* Borders */
+  --border-default: #dce7e4;
+  --border-subtle: #e9f1ef;
+
+  /* Semantic Statuses */
+  --status-success-bg: #e7f6ef;
+  --status-success-text: #0f6f4c;
+  --status-warning-bg: #fef5e5;
+  --status-warning-text: #9a5b0c;
+  --status-danger-bg: #fdecec;
+  --status-danger-text: #b42318;
+  --status-info-bg: #e8f3fc;
+  --status-info-text: #145ea8;
+
+  /* Shadows & Motion Curves */
+  --shadow-xs: 0 1px 2px rgba(15, 36, 33, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 36, 33, 0.05);
+  --shadow-md: 0 10px 30px -10px rgba(15, 36, 33, 0.09);
+  --shadow-hover:
+    0 20px 42px -12px color-mix(in srgb, var(--brand-primary) 24%, transparent),
+    0 8px 20px -6px rgba(15, 36, 33, 0.08);
+  --shadow-btn-glow:
+    0 10px 24px -5px color-mix(in srgb, var(--brand-primary) 48%, transparent),
+    0 4px 10px -2px color-mix(in srgb, var(--brand-primary) 25%, transparent);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  --brand-primary: #22b89a;
+  --brand-primary-hover: #1aa085;
+  --brand-primary-fg: #071412;
+  --brand-secondary: #2dd4bf;
+  --brand-soft: #112d28;
+  --brand-border: #1d4a42;
+  --brand-text: #5eead4;
+
+  --bg-canvas: #091211;
+  --bg-surface: #101d1c;
+  --bg-subtle: #162624;
+  --bg-elevated: #142422;
+
+  --text-primary: #edf5f3;
+  --text-secondary: #a8c0bc;
+  --text-muted: #76918c;
+
+  --border-default: #1f3431;
+  --border-subtle: #172826;
+
+  --status-success-bg: #102e23;
+  --status-success-text: #6ee7b7;
+  --status-warning-bg: #30220c;
+  --status-warning-text: #fcd34d;
+  --status-danger-bg: #321417;
+  --status-danger-text: #fca5a5;
+  --status-info-bg: #11253a;
+  --status-info-text: #93c5fd;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+  --shadow-hover:
+    0 22px 46px -12px color-mix(in srgb, var(--brand-primary) 28%, transparent),
+    0 8px 22px -6px rgba(0, 0, 0, 0.55);
+  --shadow-btn-glow:
+    0 12px 28px -5px color-mix(in srgb, var(--brand-primary) 42%, transparent),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  border-color: var(--border-default);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* ============================================================================
+   Ozorko Heavy 2D Motion, Cursor Spotlight & Hover Physics Engine
+   ============================================================================ */
+
+@keyframes oz-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes oz-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes oz-modal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.91);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes oz-drawer-slide {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oz-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes oz-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes oz-blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(34px, -24px, 0) scale(1.1) rotate(6deg);
+  }
+  66% {
+    transform: translate3d(-26px, 20px, 0) scale(0.93) rotate(-5deg);
+  }
+}
+
+@keyframes oz-wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes oz-spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oz-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes oz-bar-rise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes oz-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes oz-shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes oz-beam-pass {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+/* Entrance & Stagger Utilities */
+.oz-animate-in {
+  animation: oz-fade-up 0.58s var(--ease-spring) both;
+}
+
+.oz-page-enter {
+  animation: oz-fade-up 0.46s var(--ease-spring) both;
+}
+
+.oz-backdrop-in {
+  animation: oz-fade-in 0.24s ease-out both;
+}
+
+.oz-modal-in {
+  animation: oz-modal-pop 0.38s var(--ease-bounce) both;
+}
+
+.oz-drawer-in {
+  animation: oz-drawer-slide 0.34s var(--ease-spring) both;
+}
+
+.oz-stagger-1 {
+  animation-delay: 70ms;
+}
+.oz-stagger-2 {
+  animation-delay: 140ms;
+}
+.oz-stagger-3 {
+  animation-delay: 210ms;
+}
+.oz-stagger-4 {
+  animation-delay: 280ms;
+}
+.oz-stagger-5 {
+  animation-delay: 350ms;
+}
+.oz-stagger-6 {
+  animation-delay: 420ms;
+}
+
+/* Continuous 2D Ambient Motion */
+.oz-float {
+  animation: oz-float 4.6s ease-in-out infinite;
+}
+
+.oz-float-delayed {
+  animation: oz-float-alt 5.4s ease-in-out 1.1s infinite;
+}
+
+.oz-blob {
+  animation: oz-blob-drift 11s ease-in-out infinite;
+}
+
+.oz-blob-delayed {
+  animation: oz-blob-drift 14s ease-in-out 2.5s infinite reverse;
+}
+
+.oz-wave-track {
+  display: flex;
+  width: 200%;
+  animation: oz-wave-drift 14s linear infinite;
+}
+
+.oz-wave-track-slow {
+  display: flex;
+  width: 200%;
+  animation: oz-wave-drift 22s linear infinite reverse;
+}
+
+.oz-orbit-ring {
+  animation: oz-spin-slow 28s linear infinite;
+}
+
+.oz-orbit-ring-reverse {
+  animation: oz-spin-slow 36s linear infinite reverse;
+}
+
+.oz-bar-grow {
+  transform-origin: bottom;
+  animation: oz-bar-rise 0.8s var(--ease-bounce) both;
+}
+
+/* Flowing 2D Sea-Green Gradient Headline Text */
+.oz-gradient-text {
+  background: linear-gradient(
+    110deg,
+    var(--brand-primary) 0%,
+    #0ea5e9 34%,
+    #10b981 68%,
+    var(--brand-primary) 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: oz-gradient-flow 6s ease-in-out infinite;
+}
+
+/* Architectural 2D Grid Backdrop with Soft Radial Mask */
+.oz-bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--brand-primary) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--brand-primary) 10%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 35%, transparent 100%);
+}
+
+/* Sweeping Ambient Light Beam */
+.oz-hero-beam {
+  position: relative;
+  overflow: hidden;
+}
+.oz-hero-beam::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--brand-primary) 10%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  animation: oz-beam-pass 7.5s ease-in-out infinite;
+}
+
+/* Cursor-Tracking 2D Radial Spotlight Surface */
+.oz-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.oz-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--brand-primary) 13%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.oz-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Interactive Card 2D Hover Physics */
+.oz-card-interactive {
+  transition:
+    transform 0.34s var(--ease-spring),
+    box-shadow 0.34s var(--ease-spring),
+    border-color 0.26s ease;
+}
+.oz-card-interactive:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--brand-primary);
+}
+
+/* Live Radar Status Dot */
+.oz-pulse-dot {
+  position: relative;
+  display: inline-flex;
+}
+.oz-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: oz-pulse-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Double-Layer Glossy 2D Button Light Sweep */
+.oz-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.oz-btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 32%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.12) 68%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.6s var(--ease-spring);
+  pointer-events: none;
+}
+.oz-btn-shine:hover::after {
+  left: 155%;
+}
+
+/* Shimmering Skeleton Loader */
+.oz-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: oz-shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+/* Universal Data Table Row 2D Hover Highlight & Glide */
+table tbody tr {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--brand-soft) 65%, transparent);
+  box-shadow: inset 3px 0 0 0 var(--brand-primary);
+}
+
+/* Interactive Nav Underline */
+.oz-nav-underline {
+  position: relative;
+}
+.oz-nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-primary), #10b981);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-spring);
+}
+.oz-nav-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

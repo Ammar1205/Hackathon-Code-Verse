@@ -1,0 +1,82 @@
+import React from "react";
+import {
+  ArrowLeftRight,
+  ArrowUpDown,
+  Banknote,
+  BarChart3,
+  BookOpen,
+  Boxes,
+  Building2,
+  CalendarCheck,
+  CalendarClock,
+  CheckSquare,
+  ClipboardList,
+  Clock,
+  CreditCard,
+  FileEdit,
+  FolderTree,
+  GitBranch,
+  Landmark,
+  Layers,
+  MonitorSmartphone,
+  Package,
+  PackagePlus,
+  Percent,
+  QrCode,
+  Receipt,
+  Scale,
+  Tag,
+  Timer,
+  Truck,
+  UserCheck,
+  UserCog,
+  Users,
+  UtensilsCrossed,
+  Wallet,
+} from "lucide-react";
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  MonitorSmartphone,
+  Clock,
+  ClipboardList,
+  FileEdit,
+  BookOpen,
+  UtensilsCrossed,
+  Percent,
+  QrCode,
+  Package,
+  FolderTree,
+  Scale,
+  PackagePlus,
+  ArrowUpDown,
+  Truck,
+  Users,
+  CreditCard,
+  CalendarClock,
+  UserCheck,
+  CalendarCheck,
+  Timer,
+  Banknote,
+  Receipt,
+  CheckSquare,
+  Wallet,
+  Tag,
+  ArrowLeftRight,
+  Landmark,
+  BarChart3,
+  UserCog,
+  Building2,
+  GitBranch,
+  Layers,
+};
+
+export function ModuleIcon({
+  name,
+  className = "h-4 w-4",
+}: {
+  name: string;
+  className?: string;
+}) {
+  const Icon = ICON_MAP[name] || Boxes;
+  return <Icon className={className} />;
+}
