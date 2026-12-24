@@ -194,7 +194,7 @@ Use MongoDB Atlas or a replica set for multi-document transactions. Standalone l
 ---
 
 <p align="center">
-  Made with ❤️ by <strong>Amma Asim</strong> and <strong>Khawaja Abdul Moiz</strong>
+  Made with ❤️ by <strong>Ammar Asim</strong> and <strong>Khawaja Abdul Moiz</strong>
 </p>
 
 **Ozorko — One platform. Every business operation.**
