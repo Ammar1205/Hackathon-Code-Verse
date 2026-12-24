@@ -35,53 +35,40 @@ Businesses often rely on disconnected tools for sales, stock, employees and fina
 
 ### Landing Page
 
-![Landing Page](./screenshots/landing-page.png)
+<img width="2268" height="1248" alt="image" src="https://github.com/user-attachments/assets/22904c16-39f5-4809-bf07-7fc12c5ae525" />
+<img width="2656" height="1270" alt="image" src="https://github.com/user-attachments/assets/251893ab-33c6-44fe-9654-d0a3b8a26f2e" />
+
 
 ### Login & Authentication
 
-![Login](./screenshots/login.png)
+<img width="3031" height="1209" alt="image" src="https://github.com/user-attachments/assets/8b7d8c22-85e1-45ed-9aa3-e90a89793be4" />
 
 ### Super Admin Console
-
-![Super Admin Console](./screenshots/super-admin.png)
-
-### Business Operations Dashboard
-
-![Business Dashboard](./screenshots/dashboard.png)
+<img width="3437" height="1259" alt="image" src="https://github.com/user-attachments/assets/2258a60d-f8f1-4bcf-9378-b00fd9acda41" />
 
 ### Point of Sale (POS)
-
-![POS Terminal](./screenshots/pos.png)
+<img width="3384" height="1290" alt="image" src="https://github.com/user-attachments/assets/81f8bfdf-dbb3-4810-94f4-a05d8e5b874b" />
 
 ### Inventory & Product Management
 
-![Inventory](./screenshots/inventory.png)
+<img width="3432" height="1276" alt="image" src="https://github.com/user-attachments/assets/73d56e5a-a032-4605-80c8-69d1a407afa4" />
+<img width="3420" height="1264" alt="image" src="https://github.com/user-attachments/assets/e10d27aa-2704-4fd5-b294-76c9d9cf1fed" />
 
 ### Digital Menu & QR Ordering
-
-![Digital Menu](./screenshots/digital-menu.png)
-
-### Customer & Installment Management
-
-![Customer Management](./screenshots/customers.png)
+<img width="3431" height="1269" alt="image" src="https://github.com/user-attachments/assets/330e4e3d-d1cb-4619-b183-9b46a7711ab9" />
 
 ### HR, Attendance & Payroll
 
-![HR Management](./screenshots/hr.png)
+<img width="3434" height="1290" alt="image" src="https://github.com/user-attachments/assets/6d4a5090-f4cc-4693-80e3-cfd3d0235057" />
 
 ### Finance & Reports
-
-![Financial Reports](./screenshots/finance.png)
+<img width="3426" height="1285" alt="image" src="https://github.com/user-attachments/assets/36b1ec2b-4fdc-4c09-b7c8-9a20d67a3454" />
 
 ### Organization Branding Studio
+<img width="3417" height="1284" alt="image" src="https://github.com/user-attachments/assets/66958a8d-bf20-4a33-a43d-2ab24ff4aed7" />
 
-![Branding Studio](./screenshots/branding.png)
 
-## Reviewer Access & Demo Credentials
 
-**Application URL:** [Add deployed application URL]
-
-**Login:** `[Application URL]/login`
 
 The following seeded accounts are provided for controlled hackathon evaluation.
 
@@ -203,5 +190,11 @@ Use MongoDB Atlas or a replica set for multi-document transactions. Standalone l
 - [Deployment Guide](./DEPLOYMENT.md)
 
 ---
+
+---
+
+<p align="center">
+  Made with ❤️ by <strong>Amma Asim</strong> and <strong>Khawaja Abdul Moiz</strong>
+</p>
 
 **Ozorko — One platform. Every business operation.**
